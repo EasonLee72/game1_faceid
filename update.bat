@@ -1,6 +1,8 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+rem Add Node.js and pnpm locations directly in case the system PATH is too long and gets truncated.
+set "PATH=%ProgramFiles%\nodejs;%APPDATA%\npm;%PATH%"
 
 where git >nul 2>nul
 if errorlevel 1 (

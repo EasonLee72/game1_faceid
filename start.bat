@@ -1,6 +1,8 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
+rem 系統 PATH 太長時 npm 路徑可能被截斷，直接補上 Node.js 與 pnpm 的常見位置
+set "PATH=%ProgramFiles%\nodejs;%APPDATA%\npm;%PATH%"
 
 where node >nul 2>nul
 if errorlevel 1 (
